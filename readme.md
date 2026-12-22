@@ -48,18 +48,38 @@ Gerardo A Lopez Vega <gerardo.lopez@yuju.io>
 
 ### Changelog
 
-1. Version 2.6.2: Fix creacion de atributos duplicados en producto
+# Version 2.9.0 (2026-12-21) Fix 'NonteType' object is not iterable in search orders
 
-2. Version 2.6.2: Agrega opcion para quitar campo de los datos a insertar despues del mapeo
+# Version 2.8.9 (2026-12-10) Fix duplicado de adjunto PDF de factura en print_invoice
 
-3. Version 2.6.1: Fix doctype serie invoice
+# Version 2.8.8 Update on cancel actualiza argumentos
 
-4. Version 2.6.0: agrega campo yuju_due_date en pedidos
+# Version 2.8.7 Update on deliver
 
-5. Version 2.5.9: Fix agregar direccion customer sin company_id
+# Version 2.8.6 Quita dependencia cachetools
 
-6. Version 2.5.8: Fix tipo de producto en actualizacion general de stock.
+# Version 2.8.5 Fix folio sin serie
 
-7. Version 2.5.7: Agrega opcion para buscar stock en campos calculados, oculta opcion de ubicaciones hijas
+# Version 2.8.4 Actualiza flujo webhooks precio
 
-8. Version 2.5.6: Agrega opcion para actualizar nombre del cliente con direccion de factura
+# Version 2.8.3 Agrega detalle customer and address creation
+
+# Version 2.8.2 Actualiza busqueda por RUT en direccion de factura
+
+# Version 2.8.1 Agrega nuevo tipo de campo en mapeos
+
+# Version 2.8.0 Agrega funcion CRON para actualizar stock de productos x dia
+
+# Version 2.7.0 Agrega valores por default en config
+
+# Version 2.6.7 Agrupar Webhooks
+
+# Version 2.6.6 Fix campo lst_price en webhook de producto, fix en pago de factura campo requerido.
+
+# Version 2.6.5 Agrega campos marketplace_fee y seller_shipping_cost en update
+
+# Version 2.6.4 Agrega campos fechas
+
+# Version 2.6.3 BUG Fix creacion de atributos en producto
+
+# Version 2.6.2 Agrega opcion para quitar campo despues del mapeo

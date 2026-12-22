@@ -129,7 +129,7 @@ class SaleOrder(models.Model):
         if config and config.validate_order_duplicated_confirm and self.channel_id and self.channel_order_id:
             err_msg = "Override action_confirm yuju {}".format(self.name)
             order_exists = self._search_order_exists(self.channel_id, self.channel_order_id, self.fulfillment, self.yuju_pack_id, config)
-            if order_exists and len(order_exists.ids) == 1:
+            if not order_exists or len(order_exists.ids) == 1:
                 return super(SaleOrder, self).action_confirm()
             else:
                 onames = [o.name for o in order_exists]
@@ -1341,14 +1341,26 @@ class SaleOrder(models.Model):
                                         description=err_msg)
 
         logger.info("## INTENTA GENERAR PDF ##")
+        Attachment = self.env['ir.attachment']
         for invoice in order.invoice_ids:
-        
+            name = f"{invoice.name}.pdf"
+
+            if config.invoice_save_pdf_attachment:
+                existing_attachment = Attachment.search([
+                    ('res_model', '=', 'account.move'),
+                    ('res_id', '=', invoice.id),
+                    ('name', '=', name),
+                    ('mimetype', '=', 'application/pdf'),
+                ], limit=1)
+                if existing_attachment:
+                    logger.info(f"PDF attachment already exists for invoice {invoice.name}: {existing_attachment.id}")
+                    continue
+
             """ This method is used to generate attachment for pdf report"""
             pdf = self.env['ir.actions.report']._render_qweb_pdf('account.report_invoice', invoice.id)
             if config.invoice_save_pdf_attachment:
                 b64_pdf = base64.b64encode(pdf[0])
                 # save pdf as attachment
-                name = f"{invoice.name}.pdf"
                 attachment_id = self.env['ir.attachment'].create({
                     'name': name,
                     'type': 'binary',

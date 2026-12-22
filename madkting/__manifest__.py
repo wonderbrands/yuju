@@ -16,7 +16,7 @@
     'email': "gerardo.lopez@yuju.io",
     'website': "https://yuju.io/",
     'category': 'Sales',
-    'version': '18.0.2.8.8',
+    'version': '18.0.2.9.0',
     'license': 'Other proprietary',
 
     # any module necessary for this one to work correctly
@@ -60,6 +60,12 @@
         "views/**/*",  # exclude all files in a folder hierarchy recursively
     ]
 }
+
+# Version 2.9.0
+# Fix 'NonteType' object is not iterable in search orders
+
+# Version 2.8.9
+# Fix duplicado de adjunto PDF de factura en print_invoice
 
 # Version 2.8.8
 # Update on cancel actualiza argumentos
